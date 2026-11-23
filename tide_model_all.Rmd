@@ -23,18 +23,24 @@ library(ggplot2)
 
 
 ```{r}
-# ---- 1. Load data ------------------------------------------------------------
+# ---- 1. Load and correct data -----------------------------------------------
+
+source(here("time_helper.R"))
+
 sensor_data <- read_csv(
   here("cleaned_data/master_data_pivot.csv"),
   show_col_types = FALSE
-)
+) %>%
+  mutate(
+    date_time_hst = utc_to_hst_wall_time(date_time_hst)
+  )
 
 tide_data <- read_csv(
   here("cleaned_data/honolulu_tide_10min.csv"),
   show_col_types = FALSE
 ) %>%
   mutate(
-    date_time_hst = force_tz(as.POSIXct(date_time_hst), tzone = "Pacific/Honolulu")
+    date_time_hst = utc_to_hst_wall_time(date_time_hst)
   )
 ```
 

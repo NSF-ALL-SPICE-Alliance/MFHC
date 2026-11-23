@@ -6,7 +6,7 @@ library(DBI)
 library(duckdb)
 
 # Load the shared timestamp helper
-source(here("R", "time_helpers.R"))
+source(here("time_helper.R"))
 
 # Read the master CSV timestamps as text first
 data <- read_csv(
